@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Tracking</title>
+</head>
+<body>
+    <h1>Delivery Tracking System</h1>
+
+    <div>
+        <h3>Place an Order</h3>
+        <input type="text" id="userId" placeholder="Enter User ID" />
+        <button onclick="placeOrder()">Place Order</button>
+    </div>
+
+    <div>
+        <h3>Track an Order</h3>
+        <input type="text" id="orderId" placeholder="Enter Order ID" />
+        <button onclick="trackOrder()">Track Order</button>
+        <p id="orderStatus"></p>
+        <p id="orderLocation"></p>
+    </div>
+
+    <script>
+        function placeOrder() {
+            const userId = document.getElementById('userId').value;
+            fetch('place_order.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `user_id=${userId}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert(data.message);
+            });
+        }
+
+        function trackOrder() {
+            const orderId = document.getElementById('orderId').value;
+            fetch(`get_tracking.php?order_id=${orderId}`)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('orderStatus').innerText = `Status: ${data.status}`;
+                    document.getElementById('orderLocation').innerText = `Location: ${data.location.lat}, ${data.location.lng}`;
+                });
+        }
+    </script>
+</body>
+</html>
